@@ -2799,8 +2799,6 @@ class Character(commands.Cog):
                     feat_bonus = featPicked['Stat Bonuses']
                     typ = "BONUS"
                     feat_object["Stat Bonuses"] = []
-                    if "Epic Boon" in featPicked:
-                        typ = "MAX"
                     if '/' in feat_bonus or 'ANY' in feat_bonus:
                         if '/' in feat_bonus:
                             feat_bonus_list = feat_bonus[:len(feat_bonus) - 3].split('/')
@@ -2813,12 +2811,19 @@ class Character(commands.Cog):
                         stat = feat_bonus_list[choice]
                         value = int(feat_bonus[-1:])
                         feat_object["Stat Bonuses"].append({"Type": typ, "Value": value, "Stat": stat})
+
                     else:
                         feat_bonus_list = feat_bonus.split(', ')
                         for fb in feat_bonus_list:
                             stat = fb[:3]
                             value = int(fb[-1:])
                             feat_object["Stat Bonuses"].append({"Type": typ, "Value": value, "Stat": stat})
+                if "Epic Boon" in featPicked:
+                    final_bonuses = []
+                    for bonus in feat_object["Stat Bonuses"]:
+                        final_bonuses.append(bonus)
+                        final_bonuses.append({"Type": "MAX", "Value": bonus["Value"], "Stat": bonus["Stat"]})
+                    feat_object["Stat Bonuses"] = final_bonuses
                 char_dict["Feats"][featPicked['Name']] = feat_object
         return core, feats_picked, char_dict
 

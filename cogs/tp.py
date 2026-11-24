@@ -97,13 +97,13 @@ class Tp(commands.Cog):
         if gpNeeded is None:
             bought_with_tp = True
             if tpNeeded > 0:
-                await core.addError(f"You do not have enough Tier {tierNum} TP or higher to {source} **{item_record['Name']}**!")
+                await core.addError(f"You do not have enough Tier {tierNum} TP or higher to {source} **{name}**!")
                 ctx.command.reset_cooldown(ctx)
                 return core, {}, ""
         # if the user doesnt have the resources for the purchases, inform them and cancel
         else:
             if tpNeeded > 0 and float(char_dict['GP']) < gpNeeded:
-                await core.addError(f"You do not have enough Tier {tierNum} TP or higher, or GP, to {source} **{item_record['Name']}**!")
+                await core.addError(f"You do not have enough Tier {tierNum} TP or higher, or GP, to {source} **{name}**!")
                 ctx.command.reset_cooldown(ctx)
                 return core, {}, ""
           
@@ -164,7 +164,7 @@ class Tp(commands.Cog):
         try:
             tReaction, _ = await self.bot.wait_for("reaction_add", check=reaction_response_control(core.message, author,['✅', '❌']) , timeout=60)
         except asyncio.TimeoutError:
-            await channel.send(f'TP cancelled. Try again using the same command!')
+            await core.send(f'TP cancelled. Try again using the same command!')
             ctx.command.reset_cooldown(ctx)
             core.addError("Timed out")
             return core, {}, ""

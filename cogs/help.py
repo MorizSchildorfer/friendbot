@@ -69,21 +69,6 @@ class Help(commands.Cog):
         helpEmbedMenu.add_field(name=f"{alphaEmojis[9]} TTRPG Timer Commands\n{commandPrefix}help ttrpg", value="How to create, host, and participate in a ttrpg session.", inline=False)
 
 
-
-    # DM HELP MENU ($help dm)
-
-    # THIS HELP MENU WOULD ONLY BE NECESSARY IF WE COULD SPLIT UP THE HELP MENU IN TWO BRANCHES: ONE FOR PLAYERS AND ONE FOR DMs.
-    #    helpList = [helpEmbedMenuDM, helpEmbedTimerOne, helpEmbedTimerTwo, helpEmbedTimerThree, helpEmbedCampaign]
-
-    #    helpEmbedMenu.title = 'Bot Friend DM Commands - Table of Contents'
-    #    helpEmbedMenu.description = 'Please react to the group of commands you would like to see and gain more knowledge about.'
-    #    helpEmbedMenu.add_field(name=f"1️⃣ Pre-Quest Timer Commands\n{commandPrefix}help dm timer1", value="", inline=False)
-    #    helpEmbedMenu.add_field(name=f"2️⃣ Running Timer Commands\n{commandPrefix}help dm timer2", value="", inline=False)
-    #    helpEmbedMenu.add_field(name=f"3️⃣ Post-Quest Timer Commands\n{commandPrefix}help dm timer3", value="", inline=False)
-    #    helpEmbedMenu.add_field(name=f"4️⃣ Campaign Commands\n{commandPrefix}help dm campaign", value="", inline=False)
-
-
-
     # GENERAL COMMANDS ($help general)
 
         helpEmbedGen.title = 'General Commands'
@@ -259,6 +244,8 @@ class Help(commands.Cog):
         helpEmbedTp.add_field(name=f'▫️ Abandoning Leftover TP', value=f'{commandPrefix}tp abandon "character name" tier', inline=False)
 
         helpEmbedTp.add_field(name=f'▫️ Upgrading a Vestige of Divergence or Arm of the Betrayer', value=f'{commandPrefix}tp upgrade "character name" "item name"', inline=False)
+
+        helpEmbedTp.add_field(name=f'▫️ Evolving the Rarity of an attunable Magic Item by adding a property', value=f'{commandPrefix}tp evolve "character name" "item name"', inline=False)
 
 
     # SHOP COMMANDS MENU ($help shop)
